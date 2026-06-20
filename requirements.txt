@@ -1,0 +1,21 @@
+# Web-сервер
+flask==2.3.3
+flask-cors==4.0.0
+gunicorn==21.2.0
+
+# PyTorch CPU-only (значительно меньше весит чем GPU-версия)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.0.0+cpu
+torchvision==0.15.1+cpu
+
+# Классические ML-методы
+scikit-learn==1.3.0
+joblib==1.3.2
+
+# Обработка изображений
+numpy==1.24.3
+Pillow==10.0.0
+opencv-python-headless==4.8.0.74
+
+# Для загрузки файлов
+python-multipart==0.0.6

@@ -1,0 +1,26 @@
+[Unit]
+Description=LumiDairy Flask API
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/lumidairy/backend
+Environment="PATH=/var/www/lumidairy/backend/venv/bin"
+Environment="PORT=5001"
+Environment="FLASK_DEBUG=false"
+Environment="ALLOWED_ORIGINS=https://lumidairy.ru,https://www.lumidairy.ru"
+Environment="UPLOAD_FOLDER=/var/www/lumidairy/backend/uploads"
+Environment="MODEL_FOLDER=/var/www/lumidairy/backend/models"
+ExecStart=/var/www/lumidairy/backend/venv/bin/gunicorn \
+    app:app \
+    --bind 127.0.0.1:5001 \
+    --workers 1 \
+    --timeout 120 \
+    --access-logfile /var/log/lumidairy/access.log \
+    --error-logfile  /var/log/lumidairy/error.log
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

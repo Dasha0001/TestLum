@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: lumidairy-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --timeout 120 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://lumidairy.ru,https://www.lumidairy.ru
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: MODELS_DIR
+        value: models
+      - key: UPLOADS_DIR
+        value: /tmp/uploads
+    disk:
+      name: models
+      mountPath: /opt/render/project/src/models
+      sizeGB: 2
